@@ -36,7 +36,7 @@ export default function HomePage() {
         </section>
         <section id="works">
           <div className={styles["section-head"]}><h2><small>02 / SELECTED WORK</small>让想法可以体验。</h2><Link href="/projects">全部作品 ↗</Link></div>
-          <a className={styles.project} href={arena.href} target="_blank" rel="noopener noreferrer"><div className={styles["project-img"]}><Image src={arena.image} alt={arena.alt} width={1440} height={960} sizes="(max-width:680px) 100vw, 720px" /><span className={styles["project-chip"]}>THREE.JS / WEBGL</span></div><div className={styles["project-info"]}><span className={styles.label}>01 — 3D 交互作品</span><h3>把热爱，<br />开进一片湖。</h3><p>{arena.name}<br />驾驶遥控船，调校参数，在松岚湖完成一场计时赛。</p><b>进入松岚湖 <span aria-hidden="true">↗</span></b></div></a>
+          <a className={styles.project} href={arena.href} target="_blank" rel="noopener noreferrer"><div className={styles["project-img"]}><Image src={arena.image} alt={arena.alt} width={1440} height={960} sizes="(max-width:680px) 100vw, 720px" /><span className={styles["project-chip"]}>THREE.JS / WEBGL</span></div><div className={styles["project-info"]}><span className={styles.label}>01 — 3D 交互作品</span><h3>在晴湾，<br />看游艇巡游。</h3><p>{arena.name}<br />切换光照与运镜，听水声，留下喜欢的画面。</p><b>进入晴湾 <span aria-hidden="true">↗</span></b></div></a>
           <div className={styles["mini-projects"]}>
             <Link href="/lab/fill-light"><span aria-hidden="true">◑</span><div><small>光与色彩</small><h3>屏幕补光灯</h3><p>让手边的屏幕，成为一束光。</p></div><b aria-hidden="true">↗</b></Link>
             <Link href="/lab/led-banner"><span aria-hidden="true">▤</span><div><small>小工具</small><h3>LED 手持弹幕</h3><p>把想说的话，亮在屏幕上。</p></div><b aria-hidden="true">↗</b></Link>

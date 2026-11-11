@@ -291,8 +291,8 @@ OpenClaw 审查产品经理文档时，重点不只是按通用清单检查需�
 - 闪剪 Web 端视频创作平台：React + TypeScript + MobX。参与面向内容创作者的视频编辑、直播管理、数字人生成、AI 配音、多平台发布等能力建设；核心负责视频编辑器主体架构、编辑逻辑、几何算法、Undo/Redo、多轨道协同和实时预览。
 - Falcocut：AI 视频营销工具套件。使用 Next.js、NestJS、Supabase 等技术做全栈独立开发，包含热门视频采集、Gemini 反推提示词、批量 AI 视频生成、SEO Content Generator 和自动化内容生产链路。
 - ov-admin：Landing Page 运营管理系统。使用 NestJS、Prisma、React/Vite、Ant Design，支持 Section 模板、可视化编辑、Google Sheets 同步、多语言 SEO、结构化数据、权限管理和部署优化。
-- 流量卡办理：已上线在 `https://liuliangka.netlify.app/` 的流量卡筛选与办理页面，围绕地区、月租、通用流量、周期、人群和运营商做信息架构与商品筛选体验，部署平台为 Netlify。
-- RC Boat Arena：可驾驶、可调参、可回放的 3D 遥控船作品，重点在交互设计、Three.js 场景和游戏体验。
+- 流量卡办理：流量卡筛选与办理项目，围绕地区、月租、通用流量、周期、人群和运营商做信息架构与商品筛选体验。
+- 晴湾：3D 游艇观赏作品，重点在 Three.js 场景、光照与镜头体验。
 - RC模友圈：遥控模型垂直社区，重点在内容社区、SEO 和产品独立运营；公开资料未沉淀它的部署平台，回答时不要猜测。
 
 ## 视频编辑器与前端架构经验
@@ -338,15 +338,15 @@ OpenClaw 是我自研的本地多 Agent 调度平台：主 Agent 根据任务类
 
 这个项目体现了我的关注点：多 Agent 编排、上下文压缩、工具权限、流程自动化、可验证交付和本地工程环境协作。
 
-## RC Boat Arena
+## 晴湾与 RC Boat Arena
 
 > source id: `profile.rc_boat_arena`
 
-RC Boat Arena 是我的 3D 遥控船作品，公开地址为 `https://www.rcmyq.cn/`，基于 Three.js、WebGL 2 和 Vite。松岚湖场景提供三圈计时赛、AI 驾驶演示、船艇调校与回放，支持键盘驾驶和触屏控制。
+`https://www.rcmyq.cn/` 当前展示 Sunny Cove · 晴湾，基于 Three.js 的 3D 游艇观赏场景，支持切换光照和镜头、水声、拍照与沉浸观赏。
 
-它与 RC 模友圈是不同作品：前者是可驾驶的 3D 交互体验，后者是模型爱好者社区。用户简称“RC 项目”时，结合驾驶、竞速或社区的上下文区分，不默认指向其中一个。
+此前该地址展示过 RC Boat Arena 遥控船竞速作品；它与 RC 模友圈社区是不同项目，不能把旧版竞速功能描述成晴湾当前功能。
 
-2026-09-22 已完成域名迁移：游戏使用 `https://www.rcmyq.cn/`，论坛使用 `https://forum.rcmyq.cn/`。`https://rcmyq.cn/` 自动跳到游戏，原论坛帖子、搜索等旧链接自动跳到新论坛。
+2026-09-22 的域名迁移记录属于历史信息，不能据此判断现在的站点内容或跳转状态。
 
 ## 工具
 
@@ -365,11 +365,9 @@ Skills 更像“按场景加载的专业工作方式”，MCP 更像“让 Agent
 > source id: `profile.projects`
 
 - `zhiqiang.chat`：书籍阅读、屏幕补光灯与 LED 灯牌、个人知识对话与作品展示。
-- RC Boat Arena：3D 遥控船交互作品，公开地址为 `https://www.rcmyq.cn/`。
-- 流量卡办理：流量卡筛选与办理工具，公开地址为 `https://liuliangka.netlify.app/`，关注信息架构、商品筛选、转化路径和 Netlify 静态站点部署。
+- 晴湾：3D 游艇观赏作品，公开地址为 `https://www.rcmyq.cn/`。
 - OpenClaw：本地多 Agent 调度平台，服务研发自动化。
 - Falcocut / ov-admin 相关经验：AI 视频营销工具、Landing Page 运营管理、多语言 SEO、自动化内容生产和后台系统。
-- RC模友圈：遥控模型垂直社区，公开地址为 `https://forum.rcmyq.cn/`，展示内容社区和 SEO 实践；与 RC Boat Arena 分开展示，部署平台未在公开知识库中沉淀。
 
 ## 适合的合作方向
 

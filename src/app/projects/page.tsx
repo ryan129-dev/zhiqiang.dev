@@ -8,7 +8,7 @@ import { selectedProjects } from "@/features/site/data/projects"
 
 export const metadata: Metadata = {
   title: "作品",
-  description: "可以打开的实际作品：3D 遥控船、阅读与创作空间、垂直社区与信息筛选工具。",
+  description: "可以打开的实际作品：3D 游艇观赏场景、阅读与创作空间。",
   alternates: { canonical: "/projects" },
 }
 
@@ -23,11 +23,11 @@ export default function ProjectsPage() {
         </header>
         <div className={work.grid}>
           {selectedProjects.map((project, index) => (
-            <article key={project.id} id={project.id} className={`${work.project} ${index === 0 ? work.featured : ""}`}>
+            <article key={project.id} id={project.id} className={work.project}>
               <a className={work.visual} href={project.href} target={project.href.startsWith("http") ? "_blank" : undefined} rel={project.href.startsWith("http") ? "noopener noreferrer" : undefined} aria-label={`打开${project.name}`}>
                 <div className={work.window}>
                   <div className={work.chrome} aria-hidden="true"><i /><i /><i /><span>{project.domain}</span></div>
-                  <Image src={project.image} alt={project.alt} width={1440} height={960} sizes={index === 0 ? "(max-width: 680px) 88vw, 620px" : "(max-width: 680px) 88vw, (max-width: 900px) 44vw, 340px"} preload={index === 0} />
+                  <Image src={project.image} alt={project.alt} width={1440} height={960} sizes="(max-width: 680px) 88vw, 620px" preload={index === 0} />
                 </div>
               </a>
               <div className={work.body}>
