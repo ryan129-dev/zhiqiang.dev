@@ -22,7 +22,9 @@
 .role { display: flex; flex-wrap: wrap; align-items: baseline; row-gap: 6px; font-size: 22px; font-weight: 550; color: var(--green); margin-top: 7px; }
 .role span { display: inline-block; padding-left: 16px; margin-left: 16px; border-left: 1px solid #bfc7bb; font-size: 15px; line-height: 1; font-weight: 400; color: var(--muted); }
 .header address { display: grid; font-style: normal; justify-items: start; }
-.summary { grid-column: 1 / -1; max-width: 56em; font-size: 16px; line-height: 1.95; color: var(--text); }
+.focus { margin-top: 12px; color: var(--text); font-size: 16px; line-height: 1.65; }
+.focus span { display: inline-block; }
+.separator { margin-inline: 0.4em; }
 .section { display: grid; grid-template-columns: 146px minmax(0, 1fr); gap: 24px; padding: 34px 0; border-top: 1px solid var(--rule); }
 .section h2 { color: var(--green); font: 600 21px/1.5 "Songti SC","STSong",serif; }
 .section h3 { font-size: 18px; font-weight: 600; line-height: 1.65; }
@@ -35,27 +37,34 @@
 .line { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 4px 18px; }
 .line span { font: 13px/1.6 var(--font-mono); color: var(--muted); white-space: nowrap; }
 .section .position { margin-top: 2px; font-size: 14px; color: var(--green); }
-.skills { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; font-size: 15px; line-height: 1.8; }
-.skills dt { font-weight: 600; }
-.skills dd { color: var(--text); text-wrap: pretty; }
+.strengths { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 16px 24px; font-size: 15px; line-height: 1.8; }
+.strengths dt { font-weight: 600; font-size: 16px; line-height: 1.7; }
+.strengths dd { color: var(--text); text-wrap: pretty; }
 .section > div > p:first-child { margin-top: 0; }
+@media (min-width: 751px) and (max-width: 950px) {
+  .section { grid-template-columns: 104px minmax(0, 1fr); gap: 18px; }
+  .strengths { column-gap: 16px; }
+}
 @media (max-width: 750px) {
   .page { padding: 32px 20px 24px; }
   .header { grid-template-columns: 1fr; gap: 15px; padding-bottom: 25px; }
   .header h1 { font-size: 42px; }
   .role { font-size: 20px; }
-  .role span { flex-basis: 100%; border: 0; padding: 0; margin: 0; line-height: 1.5; }
-  .skills { grid-template-columns: 1fr; gap: 0; }
-  .skills dd + dt { margin-top: 10px; }
-  .summary { font-size: 15px; }
+  .focus { font-size: 15px; margin-top: 8px; }
+  .strengths { grid-template-columns: 1fr; gap: 4px; }
+  .strengths dd + dt { margin-top: 12px; }
   .section { grid-template-columns: minmax(0,1fr); gap: 18px; padding: 24px 0; }
   .section h3 { font-size: 17px; }
   .line { flex-direction: column; }
   .header address > a { min-height: 42px; }
 }
+@media (max-width: 460px) {
+  .focus span { display: block; }
+  .focus .separator { display: none; }
+}
 @media print {
   .page { background: white; padding: 0; }
   .section { padding: 16px 0; grid-template-columns: 110px 1fr; }
   .section article { break-inside: avoid; }
-  .section p, .section li, .skills { font-size: 12px; }
+  .section p, .section li, .strengths, .strengths dt { font-size: 12px; }
 }
