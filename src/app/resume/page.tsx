@@ -38,7 +38,7 @@ export default function ResumePage() {
             <a href={siteConfig.url}><Globe size={15} aria-hidden="true" />个人博客 · {siteConfig.name}</a>
           </address>
           <p className={styles.summary}>
-            2019 年开始做前端开发，主导过多轨视频编辑器架构，后来独立负责 AI 视频生成工具和多语言运营后台的设计、开发与上线。个人项目包括 AI 漫剧创作台、资料问答 Agent 和带跨会话记忆的对话应用。
+            2019 年开始做前端开发，主导过多轨视频编辑器架构，独立负责 AI 视频生成工具和多语言运营后台的设计、开发与上线。在漫剧中台开发剧本创作 Agent，让编剧通过对话修改台词、查阅前文、续写多集剧本。
           </p>
         </header>
 
@@ -62,6 +62,15 @@ export default function ResumePage() {
         </Section>
 
         <Section title="AI 应用实践">
+          <article id="script-agent">
+            <h3>漫剧中台 · 对话式剧本创作 Agent</h3>
+            <p>编剧问“她这样拒绝他，是不是太生硬了？”时，Agent 只给建议。等编剧说“只改第 2 集最后一句，语气委婉些”，Agent 才修改正文。编剧可以逐句对比改动，继续改稿或恢复旧版。</p>
+            <ul>
+              <li><strong>Agent Harness（运行环境）</strong>　把查原文、读人物小传和局部改稿封装成工具，按需加载对白、悬念等创作 Skill。每次请求绑定编剧当时查看的稿件版本，服务端核对集数和原句，避免切换页面后改错稿。</li>
+              <li><strong>Agent Loop（执行循环）</strong>　基于 pi-agent-core 让模型根据工具返回的结果决定下一步。比如原句在同一集出现多次，工具会拒绝替换，模型需补充上下文重新定位。重复读取同一段不算进展，连续 3 轮无进展时提醒模型，达到 5 轮就暂停。</li>
+              <li><strong>断点续写</strong>　把确认过的大纲拆成分集任务，用 BullMQ 调度。逐集保存草稿，约定内容全部完成后才更新工作稿。测试中从第 74 集续写到第 100 集，前 73 集原稿保持不变。</li>
+            </ul>
+          </article>
           <article id="studio">
             <h3>AI 漫剧创作台</h3>
             <ul>
@@ -77,10 +86,6 @@ export default function ResumePage() {
               <li><strong>异常处理</strong>　为每个问题设置 3 轮、总计 8 次工具调用的上限。用自动化测试模拟重复搜索、回答只返回一半和用户取消请求，分别检查系统能否停止查询、识别失败和及时中止生成。</li>
               <li><strong>多轮评测</strong>　设计 10 组对话，每组连续问 3 轮，保留上一轮真实回答，检查模型能否理解追问。比较两个版本时，隐藏版本名并随机安排左右顺序，再由人判断回答是否自然、前后连贯、符合事实。</li>
             </ul>
-          </article>
-          <article>
-            <h3>Mori 对话应用 · 跨会话记忆</h3>
-            <p>登录用户收到完整回答后，后台才提取值得保留的信息，按用户去重后存入 Supabase。中途取消的对话不写入记忆。下次聊天只取最近 12 条，控制每次发给模型的文本量。用户可以查看、删除或导出自己的记忆。</p>
           </article>
           <article>
             <h3>OpenClaw 多任务协作</h3>
