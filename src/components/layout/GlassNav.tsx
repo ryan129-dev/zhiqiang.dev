@@ -8,7 +8,7 @@ import styles from "./SiteNav.module.css"
 
 export function GlassNav() {
   const pathname = usePathname()
-  if (pathname === "/chat" || pathname.startsWith("/knowledge/") || pathname.startsWith("/admin")) return null
+  if (pathname === "/resume" || pathname === "/chat" || pathname.startsWith("/knowledge/") || pathname.startsWith("/admin")) return null
   return (
     <header className={styles.header}>
       <div className={styles.inner}>

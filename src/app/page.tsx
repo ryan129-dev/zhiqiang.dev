@@ -12,7 +12,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } }
 const practice = [
   { href: "/resume#video", title: "AI 视频生成", text: "从一条参考视频里提取提示词，再批量生成不同版本。", label: "Falcocut" },
   { href: "/resume#editor", title: "多轨视频编辑器", text: "让字幕、裁剪和特效在预览与撤销后保持一致。", label: "闪剪" },
-  { href: "/resume#studio", title: "生成任务与审片", text: "避免重复提交付费任务，按时间轴对照原片和生成结果。", label: "个人项目" },
+  { href: "/resume#studio", title: "AI 漫剧创作台", text: "逐镜核对角色和场景，按时间轴对照参考片、生成版和后期版。", label: "个人项目" },
   { href: "/resume#agent", title: "Agent 与多轮对话", text: "限定工具调用次数，追踪引用来源，比较多轮回答。", label: "个人项目" },
 ]
 
