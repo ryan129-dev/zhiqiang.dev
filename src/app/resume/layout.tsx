@@ -1,12 +1,11 @@
 import type { Metadata } from "next"
+import { siteConfig } from "@/config/site"
 
 export const metadata: Metadata = {
-  title: "简历",
-  description: "林志强 — 全栈 Agent 开发工程师简历，6 年经验，OpenClaw 多智能体平台作者",
-  robots: {
-    index: false,
-    follow: false,
-  },
+  title: `林志强 · ${siteConfig.author.role}简历`,
+  description: "视频编辑器、AI 视频生成和 Agent 应用开发经历。附可体验的项目、源码及测试。",
+  alternates: { canonical: "/resume" },
+  robots: { index: false, follow: false },
 }
 
 export default function ResumeLayout({ children }: { children: React.ReactNode }) {

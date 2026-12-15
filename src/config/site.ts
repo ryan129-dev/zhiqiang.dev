@@ -1,15 +1,16 @@
 export const siteConfig = {
   name: "zhiqiang.chat",
-  title: "志强的个人空间 — 陪伴、阅读与作品",
-  description: "和 Mori 聊聊天，读点书，做点小工具，看看作品。",
+  title: "林志强 · AI 应用全栈工程师",
+  description: "林志强的个人作品与在线简历。视频编辑器、AI 视频生成、Agent 工程实践和 Three.js 交互作品。",
   url: "https://zhiqiang.chat",
   author: {
-    name: "Lin Zhiqiang",
+    name: "林志强",
+    role: "AI 应用全栈工程师",
     email: "hi@zhiqiang.chat",
-    github: "https://github.com/lzq976291321",
+    github: "https://github.com/ryan129-dev",
     twitter: "https://x.com/linzhiqiang",
   },
   links: {
-    github: "https://github.com/lzq976291321/zhiqiang.dev",
+    github: "https://github.com/ryan129-dev/zhiqiang.dev",
   },
 }

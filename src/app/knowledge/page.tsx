@@ -1,11 +1,10 @@
 import type { Metadata } from "next"
 import { KnowledgeLibrary } from "@/features/knowledge/components/KnowledgeLibrary"
-import { getKnowledgeLibrary } from "@/features/knowledge/lib/library"
 import styles from "@/features/knowledge/components/KnowledgeLibrary.module.css"
 
 export const metadata: Metadata = {
-  title: "阅读空间",
-  description: "围绕软件与 Agent 设计的读书笔记。按书籍和章节整理，保留作者、原文来源与版本说明。",
+  title: "书架",
+  description: "从书架直达张汉东的《pi 的设计艺术》，选读 Agent 循环、会话树和 Skill 机制的原文。",
   alternates: { canonical: "/knowledge" },
 }
 
@@ -13,8 +12,11 @@ export default function KnowledgePage() {
   return (
     <main className={styles.page}>
       <div className={styles.wrap}>
-        <header className={styles.header}><h1>阅读空间</h1></header>
-        <KnowledgeLibrary entries={getKnowledgeLibrary()} />
+        <header className={styles.header}>
+          <h1>书架</h1>
+          <span>在新标签页打开原文</span>
+        </header>
+        <KnowledgeLibrary />
       </div>
     </main>
   )

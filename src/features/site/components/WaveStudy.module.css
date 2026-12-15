@@ -1,0 +1,23 @@
+.study { color: #415947; min-width: 0; }
+.study canvas { display: block; width: 100%; height: auto; }
+.study figcaption { display: flex; align-items: center; gap: 16px; padding-right: 5px; }
+.study button { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -12px; cursor: pointer; }
+.study button:hover { color: #b84e26; }
+.study span { font: 12px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.study input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  appearance: none;
+  cursor: ew-resize;
+  background:
+    linear-gradient(#a7b09f,#a7b09f) center / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg,#b5bbae 0 1px,transparent 1px 10%) center / 100% 13px no-repeat,
+    repeating-linear-gradient(90deg,#b5bbae 0 1px,transparent 1px 2%) center / 100% 6px no-repeat;
+}
+.study input::-webkit-slider-thumb { appearance: none; width: 8px; height: 22px; border-radius: 2px; background: #be5b31; }
+.study input::-moz-range-thumb { width: 8px; height: 22px; border: 0; border-radius: 2px; background: #be5b31; }
+@media (max-width: 700px) {
+  .study { max-width: 380px; margin: 12px auto 0; width: 100%; }
+  .study figcaption { gap: 10px; }
+}

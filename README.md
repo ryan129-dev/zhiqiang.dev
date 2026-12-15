@@ -1,10 +1,10 @@
 # zhiqiang.chat
 
-围绕阅读、陪伴与设计的个人空间。`/knowledge` 按原书脉络整理读书笔记；`/chat` 是 Mori 的陪伴空间，可以聊日常、说说烦心事，也可以只是待一会儿；`/lab` 放屏幕补光灯和 LED 灯牌两个随手用的小工具；`/projects` 以 RC Boat Arena 为首展示可体验的实际作品，完整项目档案位于 `/projects/archive`。
+林志强的作品集与在线简历。首页展示视频创作和 Agent 工程经历，`/resume` 提供网页版简历与联系方式，`/projects` 可以体验晴湾，`/projects/archive` 展示视频产品工程档案。
 
-工程文章、MCP 与 Skills 精选已退出公开目录，旧入口跳转到阅读书架；原 `/design-lab` 入口统一跳转到 `/lab`。保留本地知识管理 MCP 与对话技能，它们不属于退役的精选目录。知识库只服务阅读空间，不再进入聊天运行时。
+`/knowledge` 直达作者发布的原书和选读章节，已公开笔记保留原有的 `/knowledge/[slug]` 地址。草稿、待发布和低置信度内容不会进入公开阅读页。`/chat` 的 Mori 使用独立对话和记忆服务，不检索阅读笔记。
 
-知识阅读页有自己的发布边界：草稿、待发布和低置信度内容不会进入公开目录和阅读页。书架只展示读书系列；已有公开实践笔记保留阅读地址，不再在书架或 sitemap 中推荐。知识条目有独立的 `/knowledge/[slug]` 阅读地址。Mori 的对话不检索站内资料，也不把对话写回知识库。
+补光灯和 LED 灯牌已迁出站点，`/lab`、两个旧工具地址和 `/design-lab` 转到作品页。工程文章、MCP 与 Skills 精选的旧入口转到书架。
 
 网站地址：[zhiqiang.chat](https://zhiqiang.chat)。仓库改动和本地验证不代表线上版本已同步。
 
@@ -33,8 +33,7 @@ pnpm run start
 - `src/lib/chat/`：伴侣运行时、流式响应、请求校验和问题日志。
 - `src/content/profile/`：已确认的个人公开经历和项目事实。
 - `src/content/knowledge/`：可持续补充的判断、决策和知识条目。
-- `src/features/knowledge/`：阅读书架、全书搜索与章节阅读。
-- `src/features/lab/`：屏幕补光灯、LED 灯牌等随手用的小工具。
+- `src/features/knowledge/` 存放原书链接、选读章节和原有笔记阅读器。
 - `src/features/site/data/projects.ts`：首页和作品页共用的项目资料。
 - `src/content/agent/`、`src/content/mcp/`、`src/content/skills/`：保留的历史资料，不再进入公开目录或 Agent 检索。
 

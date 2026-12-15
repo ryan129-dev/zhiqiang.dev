@@ -3,7 +3,7 @@ title: "我的公开 Profile"
 description: "zhiqiang.chat Chat 使用的公开知识库"
 sourceId: "profile"
 category: "profile"
-updatedAt: "2026-09-22"
+updatedAt: "2026-12-15"
 ---
 
 # 我的开发侧公开 Profile
@@ -28,7 +28,7 @@ Chat 可以进行开放式对话；当问题涉及我的经历、项目、技术
 
 > source id: `profile.identity`
 
-我是面向开发领域的全栈 Agent 开发工程师和独立开发者，关注 AI Agent 驱动的产品研发、开发工具链自动化、SEO/AEO、Design Token 与工程交付。
+我是 AI 应用全栈工程师和独立开发者，关注 AI Agent 驱动的产品研发、开发工具链自动化、SEO/AEO、Design Token 与工程交付。
 
 我的工作方式更接近“一人全栈”：产品判断、前端体验、后端服务、数据结构、部署、SEO、测试和迭代都能独立推进。
 
@@ -258,7 +258,7 @@ OpenClaw 审查产品经理文档时，重点不只是按通用清单检查需�
 
 > source id: `profile.resume_summary`
 
-公开简历中的开发侧经历可以概括为：6 年左右前端与全栈研发经验，长期围绕 React / TypeScript、视频创作平台、AI Agent 工具链、SEO 内容生产、多语言 Landing Page、后台管理系统和独立产品交付展开。
+公开简历中的开发侧经历可以概括为：2019 年开始从事前端与全栈研发，长期围绕 React / TypeScript、视频创作平台、AI Agent 工具链、SEO 内容生产、多语言 Landing Page、后台管理系统和独立产品交付展开。
 
 我不是只做单一页面实现，而是多次承担过架构设计、工程规范、前端基建、性能优化、全栈交付和 AI 工作流接入。
 
@@ -277,7 +277,7 @@ OpenClaw 审查产品经理文档时，重点不只是按通用清单检查需�
 
 > source id: `profile.core_strengths`
 
-- OpenClaw 多智能体平台：自研本地多 Agent 调度平台，主 Agent 调度专业子 Agent 并发执行，接入飞书工具、SearXNG 搜索、Chrome DevTools 和本地开发工具链。
+- OpenClaw 工作流：在本地搭建多 Agent 调度流程，主 Agent 调度专业子 Agent 并发执行，接入飞书工具、SearXNG 搜索、Chrome DevTools 和本地开发工具链。
 - Claude Code 深度使用：熟悉 SubAgent 任务分发、自定义 Skill、Hooks 自动化、CLAUDE.md 约束、Spec 驱动开发等能力。
 - 全栈独立交付：能一人完成产品判断、前端、后端、部署、SEO、测试和上线。
 - 前端架构与性能优化：React / TypeScript 深耕，主导过视频编辑器架构设计，使用发布订阅、策略、工厂、装饰器等模式处理复杂编辑场景；通过 WebSocket 替代轮询减少请求并提升实时性。
@@ -291,7 +291,6 @@ OpenClaw 审查产品经理文档时，重点不只是按通用清单检查需�
 - 闪剪 Web 端视频创作平台：React + TypeScript + MobX。参与面向内容创作者的视频编辑、直播管理、数字人生成、AI 配音、多平台发布等能力建设；核心负责视频编辑器主体架构、编辑逻辑、几何算法、Undo/Redo、多轨道协同和实时预览。
 - Falcocut：AI 视频营销工具套件。使用 Next.js、NestJS、Supabase 等技术做全栈独立开发，包含热门视频采集、Gemini 反推提示词、批量 AI 视频生成、SEO Content Generator 和自动化内容生产链路。
 - ov-admin：Landing Page 运营管理系统。使用 NestJS、Prisma、React/Vite、Ant Design，支持 Section 模板、可视化编辑、Google Sheets 同步、多语言 SEO、结构化数据、权限管理和部署优化。
-- 流量卡办理：流量卡筛选与办理项目，围绕地区、月租、通用流量、周期、人群和运营商做信息架构与商品筛选体验。
 - 晴湾：3D 游艇观赏作品，重点在 Three.js 场景、光照与镜头体验。
 - RC模友圈：遥控模型垂直社区，重点在内容社区、SEO 和产品独立运营；公开资料未沉淀它的部署平台，回答时不要猜测。
 
@@ -334,7 +333,7 @@ OpenClaw 审查产品经理文档时，重点不只是按通用清单检查需�
 
 > source id: `profile.openclaw`
 
-OpenClaw 是我自研的本地多 Agent 调度平台：主 Agent 根据任务类型分发给专业子 Agent，并把结果回流整合。它接入飞书工具、搜索、浏览器控制和本地开发工具链，用 Skill 和 Hooks 把 AI Agent 嵌入研发流程。
+我用 OpenClaw 搭建本地工作流，主 Agent 根据任务类型分发给专业子 Agent，并把结果回流整合。它接入飞书工具、搜索、浏览器控制和本地开发工具链，用 Skill 和 Hooks 把 AI Agent 嵌入研发流程。
 
 这个项目体现了我的关注点：多 Agent 编排、上下文压缩、工具权限、流程自动化、可验证交付和本地工程环境协作。
 
@@ -342,15 +341,11 @@ OpenClaw 是我自研的本地多 Agent 调度平台：主 Agent 根据任务类
 
 > source id: `profile.rc_boat_arena`
 
-`https://www.rcmyq.cn/` 当前展示 Sunny Cove · 晴湾，基于 Three.js 的 3D 游艇观赏场景，支持切换光照和镜头、水声、拍照与沉浸观赏。
+`https://rc-boat-arena.vercel.app/` 当前展示 Sunny Cove · 晴湾，基于 Three.js 的 3D 游艇观赏场景，支持切换光照和镜头、水声、拍照与沉浸观赏。
 
 此前该地址展示过 RC Boat Arena 遥控船竞速作品；它与 RC 模友圈社区是不同项目，不能把旧版竞速功能描述成晴湾当前功能。
 
 2026-09-22 的域名迁移记录属于历史信息，不能据此判断现在的站点内容或跳转状态。
-
-## 工具
-
-`zhiqiang.chat/lab` 提供屏幕补光灯与 LED 灯牌。旧的主题演示和设计变量导出已经移除。
 
 ## Skills 与 MCP 判断
 
@@ -364,8 +359,8 @@ Skills 更像“按场景加载的专业工作方式”，MCP 更像“让 Agent
 
 > source id: `profile.projects`
 
-- `zhiqiang.chat`：书籍阅读、屏幕补光灯与 LED 灯牌、个人知识对话与作品展示。
-- 晴湾：3D 游艇观赏作品，公开地址为 `https://www.rcmyq.cn/`。
+- `zhiqiang.chat`：在线简历、交互作品、原书导航与 Mori 对话。
+- 晴湾：3D 游艇观赏作品，公开地址为 `https://rc-boat-arena.vercel.app/`。
 - OpenClaw：本地多 Agent 调度平台，服务研发自动化。
 - Falcocut / ov-admin 相关经验：AI 视频营销工具、Landing Page 运营管理、多语言 SEO、自动化内容生产和后台系统。
 

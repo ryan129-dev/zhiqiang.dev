@@ -45,45 +45,6 @@
 .pageFooter { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 42px; color:#626b60; font-size: 12px; }
 .pageFooter a { display: inline-flex; align-items: center; gap: 6px; color:#626b60; }
 .pageFooter a:hover { color: #345c43; }
-.resumeWrap { max-width: 1024px; margin: auto; }
-.resumeToolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.download { display: inline-flex; align-items: center; gap: 7px; min-height: 33px; padding: 7px 11px; border: 1px solid #d9ddd3; border-radius: 6px; background: #fffef9; color:#626b60; font-size: 12px; }
-.download:hover { color: #345c43; border-color: #d9ddd3; }
-.resumeHeader { padding: 38px 0 35px; border-bottom: 1px solid #d9ddd3; }
-.name { margin: 0; color: #2d352a; font-size: 36px; line-height: 1.4; font-weight: 600; letter-spacing: -.05em; }
-.role { margin: 8px 0 0; color: #6a7c62; font-size: 16px; line-height: 1.6; }
-.contact { margin: 16px 0 0; color:#626b60; font-size: 12px; line-height: 1.9; overflow-wrap: anywhere; }
-.summary { margin: 9px 0 0; color:#626b60; font-size: 13px; line-height: 1.9; }
-.resumeSection { display: grid; grid-template-columns: 164px 1fr; gap: 40px; padding: 33px 0; border-bottom: 1px solid #d9ddd3; }
-.resumeSection > h2 { margin: 0; color:#626b60; font-size: 12px; line-height: 1.9; font-weight: 500; }
-.sectionContent { min-width: 0; }
-.strengths { display: grid; gap: 21px; }
-.strength h3 { margin: 0 0 6px; color: #485542; font-size: 13px; font-weight: 550; }
-.strength p, .sectionIntro, .jobDescription, .education { margin: 0; color:#626b60; font-size: 13px; line-height: 1.95; }
-.sectionIntro { margin-bottom: 21px; }
-.subSection { margin-bottom: 19px; }
-.subSection:last-child { margin-bottom: 0; }
-.subSection h4 { margin: 0 0 7px; color: #63735b; font-size: 12px; line-height: 1.85; font-weight: 550; }
-.subSection ul { list-style: none; margin: 0; padding: 0; }
-.bullet { position: relative; padding-left: 14px; color:#626b60; font-size: 13px; line-height: 1.95; }
-.bullet + .bullet { margin-top: 5px; }
-.bullet::before { position: absolute; left: 1px; top: 10px; width: 3px; height: 3px; border-radius: 50%; content: ""; background: #bbc6b6; }
-.skillRow { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 9px 0; border-bottom: 1px dashed #d9ddd3; color:#626b60; font: 12px/1.7 var(--font-mono); }
-.skillRow:first-child { padding-top: 0; }
-.skillRow:last-child { padding-bottom: 0; border-bottom: 0; }
-.job { position: relative; margin: 0 0 25px 3px; padding-left: 18px; border-left: 1px solid #d9ddd3; }
-.job:last-child { margin-bottom: 0; }
-.job::before { position: absolute; left: -4px; top: 6px; width: 7px; height: 7px; border: 2px solid #f7f6f2; border-radius: 50%; background: #c9d2c5; content: ""; }
-.currentJob::before { background: #345c43; }
-.entryHeading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 7px 14px; }
-.entryHeading h3 { margin: 0; color: #4d5a46; font-size: 13px; line-height: 1.7; font-weight: 550; }
-.entryHeading > span { color:#626b60; font: 12px/1.7 var(--font-mono); white-space: nowrap; }
-.jobRole { margin: 3px 0 0; color:#626b60; font-size: 12px; line-height: 1.8; }
-.jobDescription { margin-top: 7px; }
-.resumeProject { margin-bottom: 29px; padding-bottom: 29px; border-bottom: 1px dashed #d9ddd3; }
-.resumeProject:last-child { margin: 0; padding: 0; border: 0; }
-.tech { margin: 6px 0 17px; color:#626b60; font: 12px/1.8 var(--font-mono); }
-.projectIntro { margin: 0 0 17px; color:#626b60; font-size: 13px; line-height: 1.95; }
 @media (max-width: 760px) {
   .page { padding: 92px 20px 36px; }
   .archiveHeader { padding-top: 27px; }
@@ -105,26 +66,9 @@
   .engineeringRow h3 { font-size: 13px; line-height: 1.7; }
   .engineeringRow p { font-size: 13px; }
   .moduleList { gap: 7px 15px; font-size: 12px; }
-  .resumeHeader { padding: 31px 0 28px; }
-  .name { font-size: 32px; }
-  .role { font-size: 14px; }
-  .contact { font-size: 12px; }
-  .summary { font-size: 13px; }
-  .resumeSection { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
-  .resumeSection > h2 { color:#626b60; font-size: 12px; }
-  .entryHeading { align-items: flex-start; flex-direction: column; gap: 2px; }
-  .strength p, .sectionIntro, .jobDescription, .education, .bullet, .projectIntro { font-size: 13px; }
 }
-@media print {
-  .page { background: #fffef9; padding: 0; }
-  .resumeToolbar { display: none; }
-  .resumeHeader { padding-top: 0; }
-  .resumeSection { grid-template-columns: 140px 1fr; break-inside: avoid; }
-  .job, .resumeProject { break-inside: avoid; }
-}
-
-/* 与首页统一的纸色阅读风格，保留功能与响应式布局。 */
-.archiveHeader h1,.name {font-family:"Songti SC","STSong",serif;font-weight:500;} .download,.backLink {min-height:44px;}
+@media print { .page { background: white; padding: 0; } }
+.archiveHeader h1 {font-family:"Songti SC","STSong",serif;font-weight:500;} .backLink {min-height:44px;}
 
 .aboutGrid {display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:64px;margin-top:24px;}
 .aboutGrid h2 {font-size:16px;font-weight:550;margin-bottom:24px;}
@@ -133,7 +77,5 @@
 .aboutEntry h3 {font-size:18px;font-weight:500;margin-bottom:10px;}
 .aboutEntry p {font-size:14px;line-height:1.95;color:#626b60;}
 .aboutAside {background:#e9ede3;padding:28px;align-self:start;border:1px solid #d9ddd3;}
-.aboutSkills {display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;}
-.aboutSkills span {padding:7px 10px;background:#fffef9;color:#345c43;font-size:12px;}
 .aboutAside a {display:block;min-height:44px;padding:12px 0;font-size:14px;color:#345c43;}
 @media(max-width:680px){.aboutGrid{grid-template-columns:minmax(0,1fr);gap:28px;}.aboutEntry{gap:14px;}}

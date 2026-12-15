@@ -4,18 +4,23 @@
 .mark { display: grid; place-items: center; width: 27px; height: 27px; color: white; background: #2c3129; border-radius: 7px; font: 17px/1 var(--font-mono); letter-spacing: -.13em; padding-right: 2px; transform: rotate(-4deg); }
 .brand b { color: #345c43; }
 .inner nav { display: flex; align-items: center; gap: 4px; }
-.inner nav a { color: #707a6b; font-size: 12px; padding: 8px 15px; border-radius: 6px; transition: background .18s, color .18s; }
+.inner nav a { color: #545e50; font-size: 14px; padding: 11px 15px; white-space: nowrap; border-radius: 6px; transition: background .18s, color .18s; }
 .inner nav a[aria-current] { background: #f2f3ed; color: #262d23; }
 .inner nav a:hover { color: #262d23; background: #f2f3ed; }
-.chat { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding: 8px 13px; background: #fffef9; border: 1px solid #d9ddd3; border-radius: 7px; box-shadow: 0 1px 2px #21242004; color: #55634f; font-size: 11px; white-space: nowrap; }
-.chat:hover { border-color: #d9ddd3; color: #345c43; }
+.github { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding: 8px 13px; background: #fffef9; border: 1px solid #d9ddd3; border-radius: 7px; box-shadow: 0 1px 2px #21242004; color: #55634f; font-size: 13px; white-space: nowrap; }
+.github:hover { border-color: #d9ddd3; color: #345c43; }
 .header a:focus-visible { outline: 2px solid #345c43; outline-offset: 4px; border-radius: 6px; }
-@media (max-width: 680px) {
+@media (max-width: 800px) {
   .inner { min-height: 64px; padding: 0 20px; gap: 12px; }
   .brand { font-size: 17px; gap: 7px; }
   .mark { width: 24px; height: 24px; font-size: 15px; }
   .inner nav { margin-left: auto; gap: 0; }
-  .inner nav a { padding: 7px 9px; font-size: 11px; }
-  .chat { display: none; }
+  .inner nav a { padding: 12px 8px; font-size: 13px; }
+  .github { display: none; }
 }
-@media (max-width: 360px) { .brand > span:last-child { display: none; } }
+@media (max-width: 440px) { .brand > span:last-child { display: none; } }
+@media (max-width: 355px) {
+  .inner { padding: 0 14px; gap: 4px; }
+  .inner nav a { padding-inline: 6px; }
+}
+@media print { .header { display: none; } }

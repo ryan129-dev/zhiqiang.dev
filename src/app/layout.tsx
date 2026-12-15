@@ -42,10 +42,8 @@ export default function RootLayout({
               name: "Lin Zhiqiang",
               alternateName: "林志强",
               url: siteConfig.url,
-              jobTitle: "全栈 Agent 开发工程师",
-              sameAs: [
-                "https://github.com/lzq976291321",
-              ],
+              jobTitle: siteConfig.author.role,
+              sameAs: [siteConfig.author.github],
             }),
           }}
         />

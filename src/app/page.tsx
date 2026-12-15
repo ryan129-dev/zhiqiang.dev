@@ -1,50 +1,66 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
-import { HomePrompt } from "@/features/site/components/HomePrompt"
-import { getKnowledgeLibrary } from "@/features/knowledge/lib/library"
-import { shortBookTitle } from "@/features/knowledge/lib/catalog"
-import { selectedProjects } from "@/features/site/data/projects"
+import { ArrowRight, ArrowUpRight, Mail } from "lucide-react"
+import { siteConfig } from "@/config/site"
+import { piBook } from "@/features/knowledge/lib/catalog"
+import { ProjectGallery } from "@/features/site/components/ProjectGallery"
+import { WaveStudy } from "@/features/site/components/WaveStudy"
 import styles from "@/features/site/components/Fieldnotes.module.css"
 
 export const metadata: Metadata = { alternates: { canonical: "/" } }
 
+const practice = [
+  { href: "/resume#video", title: "AI 视频生成", text: "从一条参考视频里提取提示词，再批量生成不同版本。", label: "Falcocut" },
+  { href: "/resume#editor", title: "多轨视频编辑器", text: "让字幕、裁剪和特效在预览与撤销后保持一致。", label: "闪剪" },
+  { href: "/resume#studio", title: "生成任务与审片", text: "避免重复提交付费任务，按时间轴对照原片和生成结果。", label: "个人项目" },
+  { href: "/resume#agent", title: "Agent 与多轮对话", text: "限定工具调用次数，追踪引用来源，比较多轮回答。", label: "个人项目" },
+]
+
 export default function HomePage() {
-  const entries = getKnowledgeLibrary()
-  const featured = ["pi-book-ch08", "pi-book-ch11", "pi-book-ch16"]
-    .map((slug) => entries.find((entry) => entry.slug === slug))
-    .filter((entry) => entry !== undefined)
-  const arena = selectedProjects[0]
   return (
     <main className={styles.page}>
       <div className={styles.wrap}>
-        <section className={styles.hero}>
-          <div className={styles.eyebrow}><span className={styles.dot} />志强 / 独立开发者</div>
-          <h1>从阅读中理解，<br />在<span className={styles.accent}>创造中</span>发现。</h1>
-          <div className={styles["hero-bottom"]}><p>这里收集读过的书、做过的东西，<br />和那些值得继续追问的念头。</p><a className={styles["round-link"]} href="#reading">往下探索 <span aria-hidden="true">↓</span></a></div>
-          <div className={styles.orbit} aria-hidden="true"><i /><i /><i /><b>想法<br />正在发生</b><small>READ · THINK · MAKE</small></div>
+        <header className={styles.hero}>
+          <div>
+            <p className={styles.kicker}>LIN ZHIQIANG <span>/</span> 深圳</p>
+            <h1>{siteConfig.author.name}</h1>
+            <p className={styles.role}>{siteConfig.author.role}</p>
+            <p className={styles.intro}>我在闪剪做过多轨编辑器，后来独立开发 AI 视频生成工具。现在关注 Agent 如何帮创作者从一条参考视频开始，试出不同的拍法。</p>
+            <div className={styles.actions}>
+              <Link href="/resume">查看简历 <ArrowRight size={17} aria-hidden="true" /></Link>
+              <Link href="/resume#contact"><Mail size={17} aria-hidden="true" />联系我</Link>
+            </div>
+          </div>
+          <WaveStudy />
+        </header>
+        <section aria-labelledby="work-heading" id="works">
+          <div className={styles.heading}>
+            <h2 id="work-heading">交互作品</h2>
+            <Link href="/projects/archive">工程档案 <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
+          <ProjectGallery />
         </section>
-        <section id="reading" className={styles.reading}>
-          <div className={styles["section-head"]}><h2><small>01 / READING</small>把一本书读深。</h2><Link href="/knowledge">全部阅读笔记 ↗</Link></div>
-          <div className={styles["reading-grid"]}>
-            <Link className={styles["book-panel"]} href="/knowledge/pi-book-index">
-              <div className={styles.book} aria-hidden="true"><span>READING NOTES<br />AGENT ARCHITECTURE</span><strong>pi<span>的设计艺术</span></strong><em>理解机制，也理解取舍。</em><div className={styles["book-lines"]} /><small>志强 / 阅读笔记</small></div>
-              <div className={styles["book-caption"]}><span>正在书架上</span><h3>一个 Agent，如何运转？</h3><p>沿着原书的脉络，从架构走到运行机制。</p><b>翻开这本书 ↗</b></div>
+        <section aria-labelledby="practice-heading" className={styles.practice}>
+          <div className={styles.heading}><h2 id="practice-heading">工程实践</h2></div>
+          {practice.map(item => (
+            <Link className={styles.entry} href={item.href} key={item.href}>
+              <h3>{item.title}</h3><p>{item.text}</p><span>{item.label}</span><ArrowUpRight size={18} aria-hidden="true" />
             </Link>
-            <div className={styles.chapters}><p className={styles.label}>从这三个章节开始 / SELECTED CHAPTERS</p>{featured.map((entry) => <Link href={entry.href} key={entry.href}><span>{entry.slug.slice(-2)}</span><div><h3>{shortBookTitle(entry.title)}</h3><p>{entry.description}</p></div><b aria-hidden="true">↗</b></Link>)}</div>
-          </div>
+          ))}
         </section>
-        <section id="works">
-          <div className={styles["section-head"]}><h2><small>02 / SELECTED WORK</small>让想法可以体验。</h2><Link href="/projects">全部作品 ↗</Link></div>
-          <a className={styles.project} href={arena.href} target="_blank" rel="noopener noreferrer"><div className={styles["project-img"]}><Image src={arena.image} alt={arena.alt} width={1440} height={960} sizes="(max-width:680px) 100vw, 720px" /><span className={styles["project-chip"]}>THREE.JS / WEBGL</span></div><div className={styles["project-info"]}><span className={styles.label}>01 — 3D 交互作品</span><h3>在晴湾，<br />看游艇巡游。</h3><p>{arena.name}<br />切换光照与运镜，听水声，留下喜欢的画面。</p><b>进入晴湾 <span aria-hidden="true">↗</span></b></div></a>
-          <div className={styles["mini-projects"]}>
-            <Link href="/lab/fill-light"><span aria-hidden="true">◑</span><div><small>光与色彩</small><h3>屏幕补光灯</h3><p>让手边的屏幕，成为一束光。</p></div><b aria-hidden="true">↗</b></Link>
-            <Link href="/lab/led-banner"><span aria-hidden="true">▤</span><div><small>小工具</small><h3>LED 手持弹幕</h3><p>把想说的话，亮在屏幕上。</p></div><b aria-hidden="true">↗</b></Link>
-            <Link href="/lab"><span aria-hidden="true">◇</span><div><small>界面与交互</small><h3>工具</h3><p>补光、写字，让屏幕派上用场。</p></div><b aria-hidden="true">↗</b></Link>
+        <section aria-labelledby="reading-heading">
+          <div className={styles.heading}>
+            <h2 id="reading-heading">最近在读</h2>
+            <Link href="/knowledge">书架 <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
+          <a className={styles.entry} href={piBook.href} target="_blank" rel="noopener noreferrer">
+            <h3>{piBook.title}</h3><p>{piBook.subtitle}</p><span>{piBook.author} 著</span><ArrowUpRight size={18} aria-hidden="true" />
+          </a>
         </section>
-        <section id="conversation" className={styles.conversation}><HomePrompt /></section>
-        <footer className={styles.footer}><span>zhiqiang.chat · 阅读、设计与作品。</span><Link href="/chat">聊一聊 ↗</Link></footer>
+        <footer className={styles.footer}>
+          <Link href="/resume#contact">联系林志强 →</Link>
+          <a href={siteConfig.author.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </footer>
       </div>
     </main>
   )

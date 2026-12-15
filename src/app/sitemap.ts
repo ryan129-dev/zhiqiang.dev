@@ -7,9 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/knowledge",
     "/chat",
-    "/lab",
-    "/lab/fill-light",
-    "/lab/led-banner",
     "/projects",
     "/projects/archive",
     "/about",
@@ -26,21 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticPages.map((path) => ({
       url: `${siteConfig.url}${path}`,
       lastModified: new Date(),
-      changeFrequency:
-        path === "" ||
-        path.startsWith("/chat") ||
-        path === "/knowledge" ||
-        path === "/lab"
-          ? ("weekly" as const)
-          : ("monthly" as const),
-      priority:
-        path === ""
-          ? 1
-          : path.startsWith("/chat") ||
-              path === "/knowledge" ||
-              path === "/lab"
-            ? 0.9
-            : 0.8,
+      changeFrequency: path === "" || path === "/chat" || path === "/knowledge" ? "weekly" as const : "monthly" as const,
+      priority: path === "" ? 1 : path === "/chat" || path === "/knowledge" ? 0.9 : 0.8,
     })),
     ...knowledgePages,
   ]

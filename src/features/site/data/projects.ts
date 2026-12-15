@@ -1,28 +1,16 @@
+import { siteConfig } from "@/config/site"
+
 export const selectedProjects = [
   {
     id: "rc-boat-arena",
-    name: "Sunny Cove · 晴湾",
-    category: "3D 交互作品",
-    domain: "www.rcmyq.cn",
-    image: "/images/projects/sunny-cove.png",
-    alt: "晴湾的经典游艇在水面巡游",
-    description: "在晴湾观赏经典游艇的水面巡游，切换光照与运镜，听水声，也可以拍下喜欢的画面。",
-    href: "https://www.rcmyq.cn/",
+    name: "晴湾",
+    subtitle: "Sunny Cove",
+    image: "/images/projects/sunny-cove.webp",
+    alt: "晴湾里巡游的木制游艇与水面倒影",
+    description: "跟着 Riva Aquarama 巡游，看尾浪打散倒影。切到日落，暂停画面，再拖动镜头环看船身。",
+    href: "https://rc-boat-arena.vercel.app/",
     action: "进入晴湾",
-    stack: ["Three.js", "WebGL 2", "Vite"],
-  },
-  {
-    id: "knowledge",
-    name: "zhiqiang.chat",
-    category: "阅读与创作空间",
-    domain: "zhiqiang.chat",
-    image: "/images/projects/reading-space.png",
-    alt: "zhiqiang.chat 以书籍为单位整理的阅读笔记与章节目录",
-    description: "沿着书籍理解原理，在完整界面里推敲设计。阅读笔记、AI 对话与 工具 组成这个个人空间。",
-    href: "/knowledge",
-    action: "打开阅读书架",
-    secondary: "/lab",
-    secondaryLabel: "工具",
-    stack: ["Next.js", "React", "TypeScript"],
+    source: siteConfig.author.github + "/rc-boat-arena",
+    stack: ["Three.js", "WebGL 2", "GLSL"],
   },
 ]

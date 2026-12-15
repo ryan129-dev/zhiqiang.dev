@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, Copy, FlaskConical, FolderKanban, Heart, MessageSquare, Menu, Plus, SquarePen, X } from "lucide-react"
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, Copy, FileText, FolderKanban, Heart, MessageSquare, Menu, Plus, SquarePen, X } from "lucide-react"
 import { useConversation, type ConversationMessage } from "../lib/use-conversation"
 import { useChatScroll } from "../lib/use-chat-scroll"
 import { useChatViewport } from "../lib/use-chat-viewport"
@@ -146,8 +146,8 @@ export function ChatRoom({ question, signedIn, authEnabled }: { question?: strin
 
   const projectNav = (
     <nav className={styles.projectNav} aria-label="网站导航">
-      <Link href="/knowledge" onClick={() => closeMenu(false)}><BookOpen size={18} aria-hidden="true" /><span>阅读空间</span><ArrowUpRight size={14} aria-hidden="true" /></Link>
-      <Link href="/lab" onClick={() => closeMenu(false)}><FlaskConical size={18} aria-hidden="true" /><span>工具</span><ArrowUpRight size={14} aria-hidden="true" /></Link>
+      <Link href="/knowledge" onClick={() => closeMenu(false)}><BookOpen size={18} aria-hidden="true" /><span>书架</span><ArrowUpRight size={14} aria-hidden="true" /></Link>
+      <Link href="/resume" onClick={() => closeMenu(false)}><FileText size={18} aria-hidden="true" /><span>简历</span><ArrowUpRight size={14} aria-hidden="true" /></Link>
       <Link href="/projects" onClick={() => closeMenu(false)}><FolderKanban size={18} aria-hidden="true" /><span>作品</span><ArrowUpRight size={14} aria-hidden="true" /></Link>
     </nav>
   )
@@ -167,7 +167,7 @@ export function ChatRoom({ question, signedIn, authEnabled }: { question?: strin
         <header className={styles.header}>
           <button ref={menuButtonRef} type="button" className={styles.menuToggle} onClick={openMenu} aria-label="打开对话导航" aria-expanded={menuOpen} aria-controls="chat-navigation"><Menu size={21} /></button>
           <div className={styles.headerTitle}><h1>Mori</h1><span>陪伴</span></div>
-          <Link href="/knowledge" className={styles.headerLink}><BookOpen size={16} aria-hidden="true" />阅读空间<ArrowUpRight size={13} aria-hidden="true" /></Link>
+          <Link href="/knowledge" className={styles.headerLink}><BookOpen size={16} aria-hidden="true" />书架<ArrowUpRight size={13} aria-hidden="true" /></Link>
           <button type="button" className={styles.mobileNewChat} onClick={startNew} disabled={!started || pending || !ready} aria-label="新对话" title="新对话"><SquarePen size={21} /></button>
         </header>
 

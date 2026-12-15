@@ -6,21 +6,6 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = { title: "项目档案", alternates: { canonical: "/projects/archive" } }
 
-const PROJECTS = [
-  ...selectedProjects.map((project) => ({
-    title: project.name,
-    desc: project.description,
-    tags: project.stack,
-    href: project.href,
-  })),
-  {
-    title: "工具",
-    desc: "可以直接使用的屏幕补光灯与 LED 灯牌。",
-    tags: ["屏幕补光", "LED 灯牌", "React"],
-    href: "/lab",
-  },
-]
-
 const SJ_PROJECT_GROUPS = [
   {
     title: "视频创作工作台与微前端应用群",
@@ -48,12 +33,6 @@ const SJ_PROJECT_GROUPS = [
   },
 ]
 
-function getProjectActionLabel(href: string) {
-  if (href.includes("github.com")) return "GitHub"
-  if (href.startsWith("http")) return "访问"
-  return "查看"
-}
-
 export default function ProjectsPage() {
   return (
     <main className={styles.page}>
@@ -62,18 +41,18 @@ export default function ProjectsPage() {
         <header className={styles.archiveHeader}>
           <p className={styles.eyebrow}>PROJECT ARCHIVE</p>
           <h1>项目档案</h1>
-          <p>个人作品、工具与工程实践的完整清单。</p>
-          <nav className={styles.sectionNav} aria-label="项目档案分区"><a href="#personal">个人作品与工具<span>{String(PROJECTS.length).padStart(2, "0")}</span></a><a href="#sj">视频产品与工程<span>04</span></a></nav>
+          <p>晴湾和在闪剪做过的视频产品。</p>
+          <nav className={styles.sectionNav} aria-label="项目档案分区"><a href="#personal">交互作品<span>{String(selectedProjects.length).padStart(2, "0")}</span></a><a href="#sj">视频产品与工程<span>04</span></a></nav>
         </header>
 
         <section id="personal" className={styles.archiveSection}>
-          <div className={styles.archiveSectionHead}><h2>个人作品与工具</h2><span>可访问的产品与项目</span></div>
+          <div className={styles.archiveSectionHead}><h2>交互作品</h2><span>可访问的产品与项目</span></div>
           <div className={styles.projectList}>
-            {PROJECTS.map((project, index) => (
-              <a key={project.title} href={project.href} target={project.href.startsWith("http") ? "_blank" : undefined} rel={project.href.startsWith("http") ? "noopener noreferrer" : undefined} className={styles.projectRow}>
+            {selectedProjects.map((project, index) => (
+              <a key={project.name} href={project.href} target="_blank" rel="noopener noreferrer" className={styles.projectRow}>
                 <span className={styles.rowNumber}>{String(index + 1).padStart(2, "0")}</span>
-                <div className={styles.projectInfo}><h3>{project.title}</h3><p>{project.desc}</p><div className={styles.projectTags}>{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div>
-                <span className={styles.projectAction}>{getProjectActionLabel(project.href)}<ArrowUpRight size={14} aria-hidden="true" /></span>
+                <div className={styles.projectInfo}><h3>{project.name}</h3><p>{project.description}</p><div className={styles.projectTags}>{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div></div>
+                <span className={styles.projectAction}>{project.action}<ArrowUpRight size={14} aria-hidden="true" /></span>
               </a>
             ))}
           </div>
@@ -82,7 +61,7 @@ export default function ProjectsPage() {
         <section id="sj" className={styles.archiveSection}>
           <div className={styles.archiveSectionHead}><h2>视频产品与工程</h2><span>SJ Project Archive</span></div>
           <div className={styles.engineeringIntro}>
-            <p>这批项目不适合按内部仓库逐个公开展开，更适合展示为 4 个能力域：视频创作产品线、编辑器核心、直播/数字人/桌面端、前端基建。</p>
+            <p>我在闪剪主要负责 Web 视频编辑器。随着业务扩展到数字人和直播，我也参与了桌面端开发，并把通用的界面和动画能力整理成团队共享的库。</p>
             <dl className={styles.metrics}>{[["20+", "前端项目"], ["4", "能力域"], ["6+", "技术栈"]].map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           </div>
           <div className={styles.engineeringList}>
@@ -94,7 +73,7 @@ export default function ProjectsPage() {
             ))}
           </div>
         </section>
-        <footer className={styles.pageFooter}><span>zhiqiang.chat</span><Link href="/chat">聊一聊<ArrowUpRight size={13} aria-hidden="true" /></Link></footer>
+        <footer className={styles.pageFooter}><span>zhiqiang.chat</span><Link href="/resume">查看简历<ArrowUpRight size={13} aria-hidden="true" /></Link></footer>
       </div>
     </main>
   )

@@ -2,12 +2,13 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { siteConfig } from "@/config/site"
 import { navItems } from "@/config/navigation"
 import styles from "./SiteNav.module.css"
 
 export function GlassNav() {
   const pathname = usePathname()
-  if (pathname === "/chat" || pathname === "/lab/fill-light" || pathname === "/lab/led-banner" || pathname.startsWith("/knowledge/") || pathname.startsWith("/admin")) return null
+  if (pathname === "/chat" || pathname.startsWith("/knowledge/") || pathname.startsWith("/admin")) return null
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
@@ -29,9 +30,9 @@ export function GlassNav() {
             )
           })}
         </nav>
-        <Link href="/chat" className={styles.chat}>
-          开始对话 <span aria-hidden="true">↗</span>
-        </Link>
+        <a href={siteConfig.author.github} className={styles.github} target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </header>
   )
