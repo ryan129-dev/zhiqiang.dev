@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { siteConfig } from "@/config/site"
 
 const title = `${siteConfig.author.name} · ${siteConfig.author.role}简历`
-const description = "多轨视频编辑器、AI 视频生成与漫剧中台的全栈开发经历。以剧本创作 Agent 为例，介绍对话改稿、工具调用和长篇剧本的断点续写。"
+const description = "专注视频创作工具和 AI Agent。以漫剧中台的剧本创作 Agent 为例，介绍局部改稿、后台任务恢复和生成质量评测，以及多轨视频编辑器的架构实践。"
 
 export const metadata: Metadata = {
   title,

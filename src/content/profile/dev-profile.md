@@ -266,10 +266,8 @@ OpenClaw 审查产品经理文档时，重点不只是按通用清单检查需�
 
 > source id: `profile.work_experience`
 
-- OneVertical.ai：全栈 Agent 开发工程师。独立负责两条产品线全栈研发，通过 OpenClaw 和 Claude Code 驱动开发流程，一个人覆盖产品定义、前后端开发、部署上线和迭代。
+- OneVertical.ai 的全栈 Agent 开发工程师。独立负责多语言运营后台的设计、前后端开发、部署上线和迭代。
 - 深圳市闪剪智能科技有限公司：前端开发工程师，技术委员会成员。核心负责视频创作平台前端开发、视频编辑器架构设计、几何算法核心模块、自研基建项目、前端规范和 Code Review。
-- 中科软科技股份有限公司：前端开发工程师，积累企业项目开发经验。
-- 深圳数联天下智能科技有限公司：前端开发工程师，早期参与前端业务开发和工程实践。
 
 以上只作为开发侧经历摘要；公开知识库不包含私人联系方式、住址、家庭、薪资或其他私生活信息。
 
@@ -289,7 +287,7 @@ OpenClaw 审查产品经理文档时，重点不只是按通用清单检查需�
 
 - OpenClaw：本地多 Agent 调度平台。重点能力包括调度决策树、多 Agent 并发编排、飞书工具接入、自部署搜索、浏览器控制、Skill 分层加载、Hooks 自动化和上下文压缩。
 - 闪剪 Web 端视频创作平台：React + TypeScript + MobX。参与面向内容创作者的视频编辑、直播管理、数字人生成、AI 配音、多平台发布等能力建设；核心负责视频编辑器主体架构、编辑逻辑、几何算法、Undo/Redo、多轨道协同和实时预览。
-- Falcocut：AI 视频营销工具套件。使用 Next.js、NestJS、Supabase 等技术做全栈独立开发，包含热门视频采集、Gemini 反推提示词、批量 AI 视频生成、SEO Content Generator 和自动化内容生产链路。
+- 漫剧中台的剧本创作 Agent 支持对话改稿、分集续写和版本对比。通过工具核对原句和版本，用 Redis 和 BullMQ 调度生成任务，逐集保存草稿。
 - ov-admin：Landing Page 运营管理系统。使用 NestJS、Prisma、React/Vite、Ant Design，支持 Section 模板、可视化编辑、Google Sheets 同步、多语言 SEO、结构化数据、权限管理和部署优化。
 - 晴湾：3D 游艇观赏作品，重点在 Three.js 场景、光照与镜头体验。
 - RC模友圈：遥控模型垂直社区，重点在内容社区、SEO 和产品独立运营；公开资料未沉淀它的部署平台，回答时不要猜测。
@@ -362,7 +360,7 @@ Skills 更像“按场景加载的专业工作方式”，MCP 更像“让 Agent
 - `zhiqiang.chat`：在线简历、交互作品、原书导航与 Mori 对话。
 - 晴湾：3D 游艇观赏作品，公开地址为 `https://rc-boat-arena.vercel.app/`。
 - OpenClaw：本地多 Agent 调度平台，服务研发自动化。
-- Falcocut / ov-admin 相关经验：AI 视频营销工具、Landing Page 运营管理、多语言 SEO、自动化内容生产和后台系统。
+- ov-admin 支持落地页可视化编辑、Google Sheets 同步和多语言 SEO。
 
 ## 适合的合作方向
 
