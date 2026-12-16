@@ -2,11 +2,10 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { siteConfig } from "@/config/site"
 import { navItems } from "@/config/navigation"
 import styles from "./SiteNav.module.css"
 
-export function GlassNav() {
+export function GlassNav({ github }: { github: string }) {
   const pathname = usePathname()
   if (pathname === "/resume" || pathname === "/chat" || pathname.startsWith("/knowledge/") || pathname.startsWith("/admin")) return null
   return (
@@ -30,7 +29,7 @@ export function GlassNav() {
             )
           })}
         </nav>
-        <a href={siteConfig.author.github} className={styles.github}
+        <a href={github} className={styles.github}
           aria-label="GitHub（新窗口）"
           target="_blank" rel="noopener noreferrer">
           GitHub <span aria-hidden="true">↗</span>

@@ -3,9 +3,6 @@
   margin: auto;
   padding-block: 44px 18px;
 }
-.project { position: relative; }
-.project h3 { padding-right: 38px; }
-.project + .project > span { top: 18px; }
 .job + .job { margin-top: 17px; }
 .job a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
 .section > div { min-width: 0; }

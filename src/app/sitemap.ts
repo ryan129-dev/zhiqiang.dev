@@ -8,8 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/knowledge",
     "/chat",
     "/projects",
-    "/projects/archive",
-    "/about",
   ]
 
   const knowledgePages = getKnowledgeLibrary().map((entry) => ({

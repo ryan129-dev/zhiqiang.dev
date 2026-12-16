@@ -38,16 +38,14 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Lin Zhiqiang",
-              alternateName: "林志强",
+              "@type": "WebSite",
+              name: siteConfig.name,
               url: siteConfig.url,
-              jobTitle: siteConfig.author.role,
-              sameAs: [siteConfig.author.github],
+              description: siteConfig.description,
             }),
           }}
         />
-        <GlassNav />
+        <GlassNav github={siteConfig.author.github} />
         {children}
         <SiteVisitTracker />
       </body>

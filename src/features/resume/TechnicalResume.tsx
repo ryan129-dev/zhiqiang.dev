@@ -7,7 +7,7 @@ import { ClassicResume } from "./ClassicResume"
 import { experience, focus, stack, strengths } from "./profile"
 import nav from "@/components/layout/SiteNav.module.css"
 import { EditorGraph, ProtocolGraph, ScriptGraph, SubmissionGraph, VideoGraph } from "./Diagrams"
-import { ProjectIndex, ShareLink, ViewSwitch } from "./Actions"
+import { ProjectIndex, ViewSwitch } from "./Actions"
 import { projects, type Project } from "./projects"
 import styles from "./TechnicalResume.module.css"
 
@@ -58,36 +58,34 @@ function Visual({ id }: { id: string }) {
         ["视频生成 API", "批量提交"],
       ]} />
     )
-    case "publishing": return (
-      <Stages title="多语言页面发布" steps={[
-        ["Google Sheets", "多语言文案"],
-        ["React 编辑器", "区块组合"],
-        ["草稿预览", "权限校验"],
-        ["HTML 快照", "按页刷新缓存"],
-      ]} />
-    )
     case "editor": return <EditorGraph />
     case "studio": return <VideoGraph />
   }
 }
 
 function TechnicalProject({ project, index }: { project: Project; index: number }) {
-  const { id, title, origin, rows, proof } = project
-  // 传统版集中展示六项优势，图解版将同一段文字与对应的架构图放在一起。
+  const { id, title, origin, rows, proof, tools } = project
+  // 文字版集中展示优势，图解版把同一段文字放在对应项目下。
   const strength = strengths.find(item => item.target === id)
   const context = strength && strength.title !== title ? origin + " · " + title : origin
+  const results = proof && (
+    <div className={styles.proof}>
+      <b>{proof[0]}</b>{proof.slice(1).map(item => <span key={item}>{item}</span>)}
+    </div>
+  )
   return (
     <article id={id} data-topic="" className={styles.project} aria-labelledby={id + "-title"}>
       <header className={styles.title}>
         <div><span>{String(index + 1).padStart(2, "0")}</span>{context}</div>
         <h2 id={id + "-title"}>{strength?.title ?? title}</h2>
         {strength && <p className={styles.summary}>{strength.text}</p>}
-        <ShareLink id={id} name={title} />
       </header>
       <Visual id={id} />
+      {tools && results}
+      {tools && <h3 className={styles.implementation}>技术实现<span>{tools}</span></h3>}
       <dl className={styles.flows}>
         {rows.map(([label, ...path]) => (
-          <div key={label} className={["任务调度", "局部改稿", "图像适配", "素材引用"].includes(label) ? styles.boundary : undefined}>
+          <div key={label} className={["任务调度", "局部改稿", "图像适配", "额度预扣"].includes(label) ? styles.boundary : undefined}>
             <dt>{label}</dt>
             <dd>{path.map((part, i) => (
               <span key={part}>{i > 0 && <ArrowRight size={14} aria-hidden="true" />}{part}</span>
@@ -95,11 +93,7 @@ function TechnicalProject({ project, index }: { project: Project; index: number 
           </div>
         ))}
       </dl>
-      {proof && (
-        <div className={styles.proof}>
-          <b>{proof[0]}</b>{proof.slice(1).map(item => <span key={item}>{item}</span>)}
-        </div>
-      )}
+      {!tools && results}
     </article>
   )
 }
@@ -127,10 +121,6 @@ function GraphicResume() {
             </a>
           ))}
         </section>
-        <section data-topic="" className={styles.section} id="education">
-          <h2>教育经历</h2>
-          <div className={styles.company}><b>广州华南商贸职业学院</b><span>计算机及应用 · 大专</span><span>2016 — 2019</span></div>
-        </section>
       </div>
     </div>
   )
@@ -155,14 +145,11 @@ export function TechnicalResume({ classic = false }: { classic?: boolean }) {
             </nav>
           </div>
           <ViewSwitch classic={classic} />
-          <div className={styles.actions}>
-            <form action="/resume/download" method="post">
-              <button className={styles.pdf} type="submit" aria-label="下载简历 PDF">
-                <ArrowDownToLine size={16} aria-hidden="true" /><span>下载 PDF</span>
-              </button>
-            </form>
-            <ShareLink />
-          </div>
+          <form className={styles.download} action="/resume/download" method="post">
+            <button className={styles.pdf} type="submit" aria-label="下载简历 PDF">
+              <ArrowDownToLine size={16} aria-hidden="true" /><span>下载 PDF</span>
+            </button>
+          </form>
         </div>
       </header>
       {classic ? <ClassicResume /> : <GraphicResume />}

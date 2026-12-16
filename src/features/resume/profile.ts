@@ -17,8 +17,8 @@ export const focus = "Agent Engineering · Multimodal AI · Creative Tools"
 export const strengths = [
   {
     target: "script-agent",
-    title: "Agent Harness 与运行时架构设计",
-    text: "负责长篇剧本 Agent 的全栈研发。基于 pi-agent-core 将模型推理与稿件写入分离，用选区、版本和内容哈希约束每次修改。百集续写测试从第 74 集恢复至第 100 集，前 73 集原稿保持不变。",
+    title: "剧本创作 Agent",
+    text: "负责剧本工作台和 Agent 运行时的全栈开发，将 AI 改写与稿件保存分开。编剧可以逐句对比改动、恢复旧稿。长篇剧本按集保存，中断后从未完成的那一集续写。",
   },
   {
     target: "openclaw",
@@ -27,8 +27,13 @@ export const strengths = [
   },
   {
     target: "gateway",
-    title: "异构模型接入与 AI 服务可靠性设计",
-    text: "对接自研多模态网关，适配 OpenAI 工具调用和 SSE 事件。内部投递超时，确认队列中缺少任务后按原 ID 重投。外部计费请求受理不明且无法去重时，暂停重发。",
+    title: "多模态模型网关",
+    text: "对接自研网关，让应用通过一套接口调用不同厂商的文本、图像和视频模型。负责转换请求格式、还原流式结果，并处理连接中断，降低重复提交带来的计费风险。",
+  },
+  {
+    target: "materials",
+    title: "企业 AIGC 素材平台",
+    text: "用 React 和 FastAPI 开发素材工作台，支持文字、图片和视频生成。设计师能把成品关联到业务需求，复用原参数继续创作。后端按员工和模型管理额度，拦截重复请求，支持任务中断后恢复。",
   },
   {
     target: "pipeline",
@@ -39,10 +44,5 @@ export const strengths = [
     target: "editor",
     title: "Web 多轨视频编辑器架构与自研基建",
     text: "主导闪剪编辑器架构设计，用 MobX 统一时间线与播放器的场景状态。将一次拖动的连续更新合并为一步撤销。自研组件库被 9 个应用直接引用。",
-  },
-  {
-    target: "publishing",
-    title: "全栈产品独立交付",
-    text: "独立完成多语言运营后台的产品设计、数据建模、前后端开发与部署。用区块模板驱动页面渲染，以 HTML 快照隔离草稿与线上版本，支撑 26 种模板、7 种语言和 10 多个落地页。",
   },
 ]

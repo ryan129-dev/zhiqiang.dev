@@ -1,22 +1,18 @@
 .grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 28px; }
 .project { min-width: 0; scroll-margin-top: 24px; }
 .experience { display: grid; grid-template-columns: 58% 1fr; gap: clamp(30px,5vw,74px); align-items: center; }
-.action { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; font-size: 15px; font-weight: 550; color: #345c43; }
+.action { display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; font-size: 15px; font-weight: 550; color: #345c43; }
 .visual { overflow: hidden; aspect-ratio: 16 / 9; border-radius: 8px; background: #e5e9df; }
 .visual img { width: 100%; height: 100%; object-fit: cover; }
 .caption, .tech { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.caption { margin: 0 0 16px; }
-.caption :is(h2,h3) { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 13px; font-size: 28px; font-weight: 600; }
-.caption span { font: italic 21px Georgia,serif; color: #697363; }
+.caption { margin-bottom: 12px; }
+.caption :is(h2,h3) { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 12px; font-size: 24px; font-weight: 600; }
+.caption span { font: italic 19px Georgia,serif; color: #697363; }
 .action svg { flex: none; }
-.experience p { font-size: 16px; color: #586253; line-height: 1.85; max-width: 36em; }
+.experience p { font-size: 16px; color: #586253; line-height: 1.85; max-width: 36em; text-wrap: balance; }
 .experience:hover, .tech a:hover { color: #267251; }
 .tech { margin-top: 16px; border-top: 1px solid #d9ddd3; color: #546151; font: 12px/1.5 var(--font-mono); }
 .tech a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; white-space: nowrap; }
-.archive { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 46px; padding: 32px 0; border-top: 1px solid #d9ddd3; }
-.archive h2 { font-size: 19px; font-weight: 550; margin-bottom: 6px; }
-.archive p { color: #626b60; font-size: 14px; line-height: 1.8; }
-.archive a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 14px; color: #345c43; white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
   .visual img, .action svg { transition: transform .45s cubic-bezier(.2,.6,.2,1); }
   .experience:hover img { transform: scale(1.035); }
@@ -24,10 +20,9 @@
 }
 @media (max-width: 760px) {
   .experience { display: block; }
-  .experience p { font-size: 14px; }
+  .experience p { font-size: 15px; }
   .action { margin-top: 12px; }
-  .caption { margin: 14px 0 7px; }
-  .caption :is(h2,h3) { font-size: 22px; }
-  .caption span { font-size: 15px; }
-  .archive { align-items: start; flex-direction: column; gap: 5px; margin-top: 30px; }
+  .caption { margin: 16px 0 7px; }
+  .caption :is(h2,h3) { font-size: 20px; }
+  .caption span { font-size: 16px; }
 }

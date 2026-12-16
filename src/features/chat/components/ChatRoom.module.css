@@ -84,7 +84,7 @@
 .sheet .history { min-height:0; }
 .sheetFooter { flex:0 0 auto; margin-top:16px; }
 .sheet .newChat { width:100%; background:#f2f3ed; border-color:#d9ddd3; color:#626b60; }
-.sheet .projectNav { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:12px; padding-top:12px; }
+.sheet .projectNav { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-top:12px; padding-top:12px; }
 .sheet .projectNav a { flex-direction:column; justify-content:center; gap:8px; padding:12px 4px; font-size:12px; }
 .sheet .projectNav a > svg:last-child { display:none; }
 .sheet .sessionHint { text-align:center; margin-top:12px; }

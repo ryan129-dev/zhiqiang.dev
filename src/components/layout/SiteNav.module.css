@@ -5,22 +5,21 @@
 .brand b { color: #345c43; }
 .inner nav { display: flex; align-items: center; gap: 4px; }
 .inner nav a { color: #545e50; font-size: 14px; padding: 11px 15px; white-space: nowrap; border-radius: 6px; transition: background .18s, color .18s; }
-.inner nav a[aria-current] { background: #f2f3ed; color: #262d23; }
-.inner nav a:hover { color: #262d23; background: #f2f3ed; }
+.inner nav a:hover { color: #262d23; background: #edefe8; }
+.inner nav a[aria-current] { background: #e4eade; color: #274c34; font-weight: 550; }
 .github { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding: 8px 13px; background: #fffef9; border: 1px solid #d9ddd3; border-radius: 7px; box-shadow: 0 1px 2px #21242004; color: #55634f; font-size: 13px; white-space: nowrap; }
-.github:hover { border-color: #d9ddd3; color: #345c43; }
+.github:hover { border-color: #a7b3a4; color: #345c43; }
 .header a:focus-visible { outline: 2px solid #345c43; outline-offset: 4px; border-radius: 6px; }
 @media (max-width: 800px) {
   .inner { min-height: 64px; padding: 0 20px; gap: 12px; }
   .brand { font-size: 17px; gap: 7px; }
   .mark { width: 24px; height: 24px; font-size: 15px; }
   .inner nav { margin-left: auto; gap: 0; }
-  .inner nav a { padding: 12px 8px; font-size: 13px; }
+  .inner nav a { padding: 11px 8px; font-size: 14px; }
   .github { display: none; }
 }
-@media (max-width: 440px) { .brand > span:last-child { display: none; } }
-@media (max-width: 355px) {
-  .inner { padding: 0 14px; gap: 4px; }
-  .inner nav a { padding-inline: 6px; }
+@media (max-width: 339px) {
+  .brand > span:last-child { display: none; }
+  .inner nav { flex: 1; justify-content: space-between; margin-left: 8px; }
 }
 @media print { .header { display: none; } }

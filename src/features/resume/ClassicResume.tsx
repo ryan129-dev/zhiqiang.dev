@@ -2,7 +2,6 @@ import type { ReactNode } from "react"
 import { GitBranch, Globe, Mail } from "lucide-react"
 import { siteConfig } from "@/config/site"
 import { projects } from "./projects"
-import { ShareLink } from "./Actions"
 import { experience, focus, stack, strengths } from "./profile"
 import { CopyAction } from "@/features/site/components/CopyAction"
 import styles from "./ClassicResume.module.css"
@@ -62,9 +61,8 @@ export function ClassicResume() {
 
       <Section title="项目经历" id="works">
         {projects.map(({ id, title, origin, rows, proof }) => (
-          <article className={styles.project} key={id} id={id} data-topic="">
+          <article key={id} id={id} data-topic="">
             <h3 id={id === "studio" ? "video" : undefined}>{title}</h3>
-            <ShareLink name={title} id={id} />
             <p className={styles.position}>{origin}</p>
             <ul>
               {rows.map(([name, ...steps]) => (
@@ -74,11 +72,6 @@ export function ClassicResume() {
             </ul>
           </article>
         ))}
-      </Section>
-
-      <Section title="教育经历" id="education">
-        <div className={styles.line}><h3>广州华南商贸职业学院</h3><span>2016 — 2019</span></div>
-        <p className={styles.position}>计算机及应用 · 大专</p>
       </Section>
     </article>
   )

@@ -1,7 +1,9 @@
+import "server-only"
+
 export const siteConfig = {
   name: "zhiqiang.chat",
-  title: "林志强的个人博客 · zhiqiang.chat",
-  description: "林志强的个人博客，分享交互作品和在读的书。在晴湾看游艇巡游，翻一翻书架，或找 Mori 聊聊。",
+  title: "交互作品与书架 · zhiqiang.chat",
+  description: "在晴湾看游艇巡游，翻一翻书架，或找 Mori 聊聊。",
   url: "https://zhiqiang.chat",
   author: {
     name: "林志强",
