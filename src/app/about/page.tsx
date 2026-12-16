@@ -36,7 +36,7 @@ export default function AboutPage() {
           </section>
           <aside className={profile.aboutAside}>
             <h2>联系我</h2>
-            <Link href="/resume#contact">邮箱与电话 →</Link>
+            <a href={"mailto:" + siteConfig.author.email}>{siteConfig.author.email}</a>
             <a href={siteConfig.author.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <Link href="/projects">体验交互作品 →</Link>
           </aside>

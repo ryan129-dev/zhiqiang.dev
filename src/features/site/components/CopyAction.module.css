@@ -1,0 +1,20 @@
+.copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #646e68;
+  cursor: pointer;
+  min-width: 36px;
+  min-height: 40px;
+  font: 12px/1.4 var(--font-sans);
+}
+.copy:not([data-state=manual]) span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.copy:hover, .copy[data-state=manual] { color: #a23b1c; }
+.copy[data-state=copied] { color: #147347; }
+.copy[data-state=manual] svg { display: none; }
+@media (max-width: 570px) {
+  .copy { min-width: 32px; }
+  .copy[data-state=manual] { width: 4em; }
+}
+@media (scripting: none) { .copy { display: none; } }

@@ -1,6 +1,6 @@
 # zhiqiang.chat
 
-林志强的作品集与在线简历。首页展示视频创作和 Agent 工程经历，`/resume` 提供网页版简历与联系方式，`/projects` 可以体验晴湾，`/projects/archive` 展示视频产品工程档案。
+林志强的个人博客。首页展示交互作品和最近在读的书，`/projects` 可以体验晴湾，`/projects/archive` 展示视频产品工程档案。
 
 `/knowledge` 直达作者发布的原书和选读章节，已公开笔记保留原有的 `/knowledge/[slug]` 地址。草稿、待发布和低置信度内容不会进入公开阅读页。`/chat` 的 Mori 使用独立对话和记忆服务，不检索阅读笔记。
 

@@ -1,0 +1,42 @@
+.views {
+  display: flex;
+  border-radius: 10px;
+  background: #eaeae3;
+  padding: 4px;
+  gap: 3px;
+}
+.views a {
+  color: #556158;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 15px;
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+  border-radius: 7px;
+}
+.views a small { font-size: 12px; font-weight: 450; color: #58665c; }
+.views a[aria-current] {
+  background: #fffefa;
+  box-shadow: 0 1px 4px #26302320, 0 0 0 1px #3435290a;
+  color: var(--ink);
+}
+.views a[aria-current] svg { color: var(--accent); }
+@media (max-width: 840px) {
+  .views a { padding: 0 12px; font-size: 13px; gap: 6px; }
+}
+@media (max-width: 620px) {
+  .views a small { display: none; }
+  .views a { padding: 0 10px; }
+  .views { padding: 3px; }
+}
+@media (max-width: 395px) {
+  .views a { padding: 0 9px; gap: 4px; }
+  .views svg { width: 14px; }
+}
+@media (max-width: 355px) {
+  .views svg { display: none; }
+}

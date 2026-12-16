@@ -73,7 +73,7 @@ export default function ProjectsPage() {
             ))}
           </div>
         </section>
-        <footer className={styles.pageFooter}><span>zhiqiang.chat</span><Link href="/resume">查看简历<ArrowUpRight size={13} aria-hidden="true" /></Link></footer>
+        <footer className={styles.pageFooter}><span>zhiqiang.chat</span><Link href="/projects">返回作品<ArrowUpRight size={13} aria-hidden="true" /></Link></footer>
       </div>
     </main>
   )

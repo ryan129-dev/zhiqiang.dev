@@ -1,0 +1,147 @@
+.panel {
+  container-type: inline-size;
+  position: relative;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 2px 2px, #a3e6c427 .85px, transparent 1px) center / 16px 16px,
+    radial-gradient(ellipse at 50% 48%, #294c3d 0%, transparent 75%),
+    #142e27;
+  color: #f8fbf4;
+  overflow: hidden;
+  box-shadow: 0 2px 4px #14231c0d;
+}
+.panel figcaption, .panel figcaption > span, .panel figcaption > div,
+.end, .branches > div { display: flex; align-items: center; }
+.panel figcaption {
+  padding: 14px 4% 0;
+  justify-content: space-between;
+  gap: 4px;
+  color: #d6e5d9;
+  font-weight: 550;
+  font-size: 13px;
+}
+.panel figcaption > span { gap: 7px; }
+.panel figcaption > div { padding: 3px; border: 1px solid #8ebca242; border-radius: 8px; background: #0a211bab; }
+.panel button {
+  padding: 0 14px;
+  color: #c1d6c7;
+  font-size: 13px;
+  line-height: 32px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.panel button:hover { color: white; }
+.panel button[aria-pressed=true] { color: #122f25; background: #e6f6e8; box-shadow: 0 1px 2px #041b1626; }
+.panel button:focus-visible { outline: 2px solid white; outline-offset: -2px; }
+.graph {
+  display: grid;
+  grid-template-columns: 22% 1fr 33% 1fr 22%;
+  align-items: center;
+  padding: 9px 5% 22px;
+}
+.end, .branches > div {
+  position: relative;
+  justify-content: center;
+  gap: clamp(8px, 1.6cqw, 15px);
+  border: 1px solid #659482;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: clamp(14px, 2cqw, 17px);
+  line-height: 1.4;
+  background: #213f34;
+}
+.end {
+  min-height: 86px;
+  background: #d9f1dd;
+  border-color: #9dd3b9;
+  box-shadow: 0 0 26px #99dab61c;
+}
+.end:first-child { color: #163d2e; }
+.end:first-child small { color: #3d584a; }
+.branches em { font-style: normal; }
+.end:last-child { background: #254139; border-color: #9abf99; box-shadow: 0 0 25px #2ebb711a; }
+.end > svg, .branches svg { flex: none; width: 21px; height: 21px; }
+.end:last-child > svg { color: #bfe2ab; }
+.graph small { display: block; font: 12px/1.45 var(--font-mono); margin-top: 3px; color: #b9d4c5; }
+.end small { color: #c4d6ca; }
+.branches { display: grid; grid-template-rows: repeat(3, 82px); align-items: center; }
+.branches > div { height: 66px; font-size: clamp(14px,1.8cqw,16px); transition: opacity .2s; }
+.branches > div > span { min-width: 8em; }
+.branches > div > svg { color: #9edbc2; }
+.branches > div:nth-child(2) > svg { color: #f3c7a0; }
+.branches > div:last-child > svg { color: #d5e99e; }
+.branches [data-lit=false] { opacity: .52; }
+.end::after, .branches > div::before, .branches > div::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 4px);
+  right: -4px;
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid #bbe1c8;
+  background: #327257;
+  z-index: 1;
+}
+.end:last-child::after, .branches > div::before { right: auto; left: -4px; }
+.end:last-child::after, .branches > div::after { border-color: #edebbd; background: #769568; }
+.wires { align-self: stretch; position: relative; }
+.wires svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #8fcaa6; }
+.wires svg[data-out=true] { transform: scaleX(-1); stroke: #c4d595; }
+.wires path { stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.wires [data-lit=false] { opacity: .21; }
+.wires path.packet { display: none; stroke: white; stroke-width: 2.7; stroke-linecap: round; stroke-dasharray: 7 116; }
+@media (prefers-reduced-motion: no-preference) {
+  .wires [data-lit=true] .packet { display: block; animation: flow 3.6s ease-in-out infinite; }
+  .wires [data-out=true] .packet { animation-direction: reverse; }
+  @keyframes flow {
+    0% { stroke-dashoffset: 9; }
+    44%, 100% { stroke-dashoffset: -103; }
+  }
+}
+@container (max-width: 625px) {
+  .panel figcaption { padding: 13px 4% 0; font-size: 12px; }
+  .panel button { padding: 0 clamp(6px, 2.1cqw, 12px); font-size: 12px; }
+  .graph { display: flex; flex-direction: column; padding: 16px 2% 20px; }
+  .end { width: 68%; min-height: 51px; gap: 8px; }
+  .end > span { display: flex; align-items: baseline; gap: 8px; }
+  .end:last-child small { display: none; }
+  .graph small { font-size: clamp(10px, 2.9cqw, 12px); }
+  .panel figcaption { justify-content: center; }
+  .panel figcaption > span { display: none; }
+  .branches em { display: block; }
+  .branches small { font-family: var(--font-sans); letter-spacing: -.04em; }
+  .branches > div:last-child small { font-size: clamp(10px, 2.7cqw, 12px); }
+  .end > svg, .branches svg { width: 17px; height: 17px; }
+  .wires { height: 36px; }
+  .wires g { transform: matrix(0, 3, .333333, 0, 0, 0); }
+  .wires svg[data-out=true] { transform: scaleY(-1); }
+  .branches { width: 100%; grid-template-columns: repeat(3, minmax(0,1fr)); grid-template-rows: auto; }
+  .branches > div { flex-direction: column; height: 104px; margin-inline: 3px; text-align: center; gap: 6px; font-size: clamp(12px,3.6cqw,14px); }
+  .branches > div > span { min-width: 0; letter-spacing: -.025em; }
+  .end::after, .branches > div::after { left: calc(50% - 4px); right: auto; top: auto; bottom: -4px; }
+  .end:last-child::after, .branches > div::before { left: calc(50% - 4px); top: -4px; bottom: auto; }
+}
+@container (max-width: 325px) {
+  .panel figcaption svg { display: none; }
+  .branches > div { margin-inline: 2px; }
+  .branches > div:last-child { font-size: 11.5px; }
+}
+@media (scripting: none) { .panel figcaption > div { display: none; } }
+.printResult { display: none; }
+@media print {
+  .live { display: none; }
+  .printResult { display: inline; }
+  .panel { box-shadow: none; border: 1px solid #abc7b3; background: #f4f7f4; color: #142c20; border-radius: 7px; }
+  .panel figcaption { display: none; }
+  .graph { display: grid; padding: 4px 6%; }
+  .graph small { color: #3d584a; font-size: 9px; margin: 0; }
+  .branches { grid-template-rows: repeat(3, 41px); grid-template-columns: auto; }
+  .graph .end, .graph .branches > div { height: 36px; min-height: 0; box-shadow: none; background: white; border-radius: 6px; font-size: 11px; opacity: 1; }
+  .end:first-child, .end:last-child, .end:first-child small { color: #183c2f; }
+  .graph .end { height: 47px; width: auto; }
+  .branches > div > svg, .end > svg { display: none; }
+  .branches > div > span { text-align: center; }
+  .graph .wires g { opacity: 1; }
+  .graph .wires .packet { display: none; }
+}

@@ -357,7 +357,7 @@ Skills 更像“按场景加载的专业工作方式”，MCP 更像“让 Agent
 
 > source id: `profile.projects`
 
-- `zhiqiang.chat`：在线简历、交互作品、原书导航与 Mori 对话。
+- `zhiqiang.chat`：交互作品、原书导航与 Mori 对话。
 - 晴湾：3D 游艇观赏作品，公开地址为 `https://rc-boat-arena.vercel.app/`。
 - OpenClaw：本地多 Agent 调度平台，服务研发自动化。
 - ov-admin 支持落地页可视化编辑、Google Sheets 同步和多语言 SEO。

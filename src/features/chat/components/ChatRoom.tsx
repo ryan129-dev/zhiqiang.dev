@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, Copy, FileText, FolderKanban, Heart, MessageSquare, Menu, Plus, SquarePen, X } from "lucide-react"
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, Copy, FolderKanban, UserRound, Heart, MessageSquare, Menu, Plus, SquarePen, X } from "lucide-react"
 import { useConversation, type ConversationMessage } from "../lib/use-conversation"
 import { useChatScroll } from "../lib/use-chat-scroll"
 import { useChatViewport } from "../lib/use-chat-viewport"
@@ -147,7 +147,7 @@ export function ChatRoom({ question, signedIn, authEnabled }: { question?: strin
   const projectNav = (
     <nav className={styles.projectNav} aria-label="网站导航">
       <Link href="/knowledge" onClick={() => closeMenu(false)}><BookOpen size={18} aria-hidden="true" /><span>书架</span><ArrowUpRight size={14} aria-hidden="true" /></Link>
-      <Link href="/resume" onClick={() => closeMenu(false)}><FileText size={18} aria-hidden="true" /><span>简历</span><ArrowUpRight size={14} aria-hidden="true" /></Link>
+      <Link href="/about" onClick={() => closeMenu(false)}><UserRound size={18} aria-hidden="true" /><span>关于</span><ArrowUpRight size={14} aria-hidden="true" /></Link>
       <Link href="/projects" onClick={() => closeMenu(false)}><FolderKanban size={18} aria-hidden="true" /><span>作品</span><ArrowUpRight size={14} aria-hidden="true" /></Link>
     </nav>
   )

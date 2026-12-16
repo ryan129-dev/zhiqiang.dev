@@ -30,7 +30,9 @@ export function GlassNav() {
             )
           })}
         </nav>
-        <a href={siteConfig.author.github} className={styles.github} target="_blank" rel="noopener noreferrer">
+        <a href={siteConfig.author.github} className={styles.github}
+          aria-label="GitHub（新窗口）"
+          target="_blank" rel="noopener noreferrer">
           GitHub <span aria-hidden="true">↗</span>
         </a>
       </div>
